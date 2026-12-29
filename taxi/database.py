@@ -1,7 +1,7 @@
 import pyodbc
 from datetime import date, timedelta
 
-import config
+import taxi.config as config
 
 MERGE_GOLD = """
         DECLARE @day DATE = ?;

@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: Run module taxi.main",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "taxi.main",
+            "justMyCode": true
+        }
+    ]
+}

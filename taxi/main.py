@@ -2,8 +2,8 @@ import logging
 import sys
 from datetime import date
 
-import config, database, source
-from transform import clean
+from taxi import config, database, source
+from taxi.transform import clean
 
 log = logging.getLogger("taxi")
 
