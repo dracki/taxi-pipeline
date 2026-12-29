@@ -21,9 +21,11 @@ def main():
         conn = database.connect()
         # python -m taxi.main 2026-10-05 reloads the given day
         if len(sys.argv) > 1:
-            day = date.fromisoformat(sys.argv[1])
-        else:
-            day = database.next_day(conn, config.START_DATE)
+            load_day = date.fromisoformat(sys.argv[1])
+            if load_day > day:
+                log.warning(f"Skip: date {load_day} would cause a gap (the next expected date is {day}).")
+                return
+            day = load_day
 
         # stop if any file is missing, otherwise the watermark would skip this day
         files = [source.file_for(config.DATA_DIR, t, day) for t in source.PREFIXES]
