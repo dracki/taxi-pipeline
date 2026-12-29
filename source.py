@@ -1,11 +1,7 @@
 from datetime import timedelta
 from pathlib import Path
-from datetime import date
 
 import pandas as pd
-import database
-
-WORKING_DIR = r"C:\AppFiles\Jupyter"
 
 # each taxi type uses its own prefix in the date column names
 PREFIXES = {"yellow": "tpep", "green": "lpep"}
@@ -50,13 +46,6 @@ def read_zones(data_dir):
     """keep_default_na=False keeps the text N/A as text instead of NaN."""
     return pd.read_csv(Path(data_dir) / "taxi_zone_lookup.csv", keep_default_na=False)
 
-
-df_trips = read_day(WORKING_DIR, date(2026, 10, 5))
-df_zones = read_zones(WORKING_DIR)
-
-conn = database.connect()
-database.save_zones(conn, df_zones)
-database.save_bronze(conn, df_trips)
 
 
 
