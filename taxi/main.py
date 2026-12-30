@@ -19,6 +19,7 @@ def main():
     )
     try:
         conn = database.connect()
+        day = database.next_day(conn, config.START_DATE)
         # python -m taxi.main 2026-10-05 reloads the given day
         if len(sys.argv) > 1:
             load_day = date.fromisoformat(sys.argv[1])
